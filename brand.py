@@ -1,4 +1,4 @@
-"""Powerdot brand tokens, dark theme, matching the Uber x Powerdot calculator."""
+"""Powerdot brand tokens and presentation styles."""
 
 CYAN = "#00C0F3"
 CYAN_DARK = "#0099C2"
@@ -10,6 +10,7 @@ CARD_CYAN = "#13303B"
 BORDER = "#2E2E33"
 TEXT = "#FFFFFF"
 MUTED = "#9E9E9E"
+CYAN_GLOW = "rgba(0, 192, 243, 0.16)"
 
 FONT = "'Roboto', -apple-system, BlinkMacSystemFont, sans-serif"
 MONO = "'Roboto Mono', 'SF Mono', Menlo, monospace"
@@ -18,16 +19,51 @@ CSS = f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap');
 
-.stApp {{ background: {BG}; }}
+.stApp {{
+    background:
+        radial-gradient(circle at 86% 0%, {CYAN_GLOW} 0, transparent 24rem),
+        {BG};
+}}
 html, body, [class*="css"], .stMarkdown, .stSlider, .stSelectbox, .stRadio {{
     font-family: {FONT};
     color: {TEXT};
 }}
 h1, h2, h3 {{ font-family: {FONT}; color: {TEXT}; font-weight: 400; }}
-h1 {{ font-size: 2rem; letter-spacing: -0.01em; }}
+h1 {{ font-size: 2.15rem; letter-spacing: -0.025em; margin-top: 0.35rem; }}
+.stCaption {{ color: {MUTED} !important; }}
+
+/* Brand lockups */
+.pd-header {{
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid {BORDER}; padding: 0.25rem 0 1.1rem;
+    margin-bottom: 1.4rem;
+}}
+.pd-brand-lockup, .pd-sidebar-brand {{
+    display: flex; align-items: center; gap: 0.55rem;
+}}
+.pd-wordmark {{
+    color: {TEXT}; font-size: 1.45rem; font-weight: 700;
+    letter-spacing: -0.07em;
+}}
+.pd-mark {{
+    display: inline-block; width: 0.78rem; height: 0.78rem;
+    background: {CYAN}; border-radius: 50%;
+    box-shadow: 0 0 0 0.25rem {CYAN_GLOW};
+}}
+.pd-header-tag, .pd-sidebar-kicker {{
+    color: {CYAN}; font-family: {MONO}; font-size: 0.63rem;
+    font-weight: 700; letter-spacing: 0.14em;
+}}
+.pd-section-label {{
+    color: {CYAN}; font-family: {MONO}; font-size: 0.67rem;
+    font-weight: 700; letter-spacing: 0.14em; margin-bottom: 0.75rem;
+}}
+.pd-sidebar-brand {{ padding: 0.25rem 0 0.4rem; }}
+.pd-sidebar-brand .pd-wordmark {{ font-size: 1.3rem; }}
+.pd-sidebar-kicker {{ color: {MUTED}; margin: 0.15rem 0 1.35rem 1.35rem; }}
 
 section[data-testid="stSidebar"] {{
-    background: {CARD};
+    background: linear-gradient(180deg, {CARD} 0%, {BG} 100%);
     border-right: 1px solid {BORDER};
 }}
 section[data-testid="stSidebar"] * {{ color: {TEXT}; }}
@@ -68,17 +104,24 @@ div[data-baseweb="select"] > div {{
 
 /* Hero */
 .pd-hero {{
-    background: {CARD}; border-radius: 14px;
-    padding: 2.2rem 1.5rem; text-align: center; margin-bottom: 1rem;
+    background: linear-gradient(145deg, {CARD} 0%, {CARD_ALT} 100%);
+    border: 1px solid {BORDER}; border-radius: 16px;
+    padding: 2.5rem 1.5rem; text-align: center; margin-bottom: 1rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.18);
 }}
-.pd-hero .lbl {{ color: {MUTED}; font-size: 0.95rem; margin-bottom: 0.4rem; }}
+.pd-hero .lbl {{
+    color: {CYAN}; font-family: {MONO}; font-size: 0.68rem;
+    font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}}
 .pd-hero .big {{
     font-family: {MONO}; font-size: 4.2rem; font-weight: 700;
     color: {LIME}; line-height: 1; letter-spacing: -0.03em;
 }}
 .pd-hero .sub {{ color: {MUTED}; font-size: 0.9rem; margin-top: 0.5rem; }}
 .pd-chip {{
-    display: inline-block; background: {CARD_CYAN}; color: {CYAN};
+    display: inline-block; background: {CYAN_GLOW}; color: {CYAN};
+    border: 1px solid rgba(0, 192, 243, 0.3);
     font-size: 1.15rem; font-weight: 700; padding: 0.55rem 1.5rem;
     border-radius: 999px; margin-top: 1.1rem;
 }}
@@ -106,7 +149,11 @@ div[data-baseweb="select"] > div {{
 
 /* Stats */
 .pd-stat {{
-    background: {CARD}; border-radius: 10px; padding: 1rem 1.2rem; text-align: center;
+    background: {CARD}; border: 1px solid {BORDER}; border-radius: 10px;
+    padding: 1rem 1.2rem; text-align: center;
+}}
+.st-key-market, .st-key-fleet_size, .st-key-kwh_user, .st-key-months {{
+    min-height: 7.5rem;
 }}
 .pd-stat .k {{
     font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;

@@ -14,22 +14,51 @@ def money(sym, v, dp=2):
 
 
 with st.sidebar:
-    lang = st.selectbox("Language / Idioma / Langue", list(LANGS), format_func=lambda k: LANGS[k])
-    st.markdown("---")
-    country = st.selectbox(
-        t(lang, "market"), list(COUNTRIES), index=0,
-        format_func=lambda k: COUNTRIES[k]["name"],
+    st.markdown(
+        """
+        <div class="pd-sidebar-brand">
+          <span class="pd-mark"></span>
+          <span class="pd-wordmark">powerdot</span>
+        </div>
+        <div class="pd-sidebar-kicker">FLEET ENERGY</div>
+        """,
+        unsafe_allow_html=True,
     )
-    vehicles = st.slider(t(lang, "fleet_size"), 1, 8000, 250, step=1)
-    kwh = st.slider(t(lang, "kwh_user"), 0, 800, 350, step=10)
-    months = st.slider(t(lang, "months"), 0, 36, 12)
+    lang = st.selectbox("Language / Idioma / Langue", list(LANGS), format_func=lambda k: LANGS[k])
+
+st.markdown(
+    """
+    <div class="pd-header">
+      <div class="pd-brand-lockup">
+        <span class="pd-mark"></span>
+        <span class="pd-wordmark">powerdot</span>
+      </div>
+      <div class="pd-header-tag">B2B CHARGING</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+st.title(t(lang, "title"))
+st.caption(t(lang, "intro"))
+
+with st.container(border=True):
+    st.markdown("<div class='pd-section-label'>YOUR FLEET</div>", unsafe_allow_html=True)
+    control_cols = st.columns(4)
+    with control_cols[0]:
+        country = st.selectbox(
+            t(lang, "market"), list(COUNTRIES), index=0,
+            format_func=lambda k: COUNTRIES[k]["name"],
+        )
+    with control_cols[1]:
+        vehicles = st.slider(t(lang, "fleet_size"), 1, 8000, 250, step=1)
+    with control_cols[2]:
+        kwh = st.slider(t(lang, "kwh_user"), 0, 800, 350, step=10)
+    with control_cols[3]:
+        months = st.slider(t(lang, "months"), 0, 36, 12)
 
 c = COUNTRIES[country]
 sym = c["symbol"]
 r = simulate(country, vehicles, kwh, months)
-
-st.title(t(lang, "title"))
-st.caption(t(lang, "intro"))
 
 # Hero
 st.markdown(
