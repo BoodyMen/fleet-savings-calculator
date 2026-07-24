@@ -5,7 +5,7 @@ from config import COUNTRIES, FLEET_BAND_LABELS, CONSUMPTION_BANDS
 from i18n import LANGS, t
 from simulator import simulate, next_tier, discount_grid
 
-st.set_page_config(page_title="Powerdot Fleet Savings", page_icon="\u26a1", layout="centered")
+st.set_page_config(page_title="Powerdot Fleet Savings", page_icon="⚡", layout="centered")
 st.markdown(B.CSS, unsafe_allow_html=True)
 
 

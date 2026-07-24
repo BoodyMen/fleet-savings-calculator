@@ -43,24 +43,7 @@ def simulate(country, vehicles, kwh_per_vehicle, months_live=12):
     savings = cost_public - cost_pd
 
     return {
-        "country": country,
-        "country_name": c["name"],
-        "currency": c["currency"],
-        "symbol": c["symbol"],
-        "vehicles": vehicles,
-        "kwh_per_vehicle": kwh_per_vehicle,
-        "total_kwh": total_kwh,
-        "discount": discount,
-        "status": status,
-        "public_tariff": public,
-        "your_rate": rate,
-        "cost_public": cost_public,
-        "cost_powerdot": cost_pd,
-        "savings_month": savings,
-        "savings_year": savings * 12,
-        "savings_per_vehicle": savings / vehicles if vehicles else 0,
-        "fleet_band": fleet_band_index(vehicles),
-        "consumption_band": consumption_band_index(kwh_per_vehicle),
+        "country": country, "country_name": c["name"], "currency": c["currency"], "symbol": c["symbol"], "vehicles": vehicles, "kwh_per_vehicle": kwh_per_vehicle, "total_kwh": total_kwh, "discount": discount, "status": status, "public_tariff": public, "your_rate": rate, "cost_public": cost_public, "cost_powerdot": cost_pd, "savings_month": savings, "savings_year": savings * 12, "savings_per_vehicle": savings / vehicles if vehicles else 0, "fleet_band": fleet_band_index(vehicles), "consumption_band": consumption_band_index(kwh_per_vehicle),
     }
 
 
@@ -73,11 +56,7 @@ def next_tier(country, vehicles, kwh_per_vehicle, months_live=12):
     target = CONSUMPTION_BANDS[nxt] + 1
     now = simulate(country, vehicles, kwh_per_vehicle, months_live)
     then = simulate(country, vehicles, target, months_live)
-    return {
-        "target_kwh": target,
-        "discount": then["discount"],
-        "extra_savings": then["savings_month"] - now["savings_month"],
-    }
+    return {"target_kwh": target, "discount": then["discount"], "extra_savings": then["savings_month"] - now["savings_month"]}
 
 
 def discount_grid(country):
