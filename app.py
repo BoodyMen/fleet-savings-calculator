@@ -42,25 +42,39 @@ st.title(t(lang, "title"))
 st.caption(t(lang, "intro"))
 
 with st.container(border=True):
-    st.markdown("<div class='pd-section-label'>YOUR FLEET</div>", unsafe_allow_html=True)
-    control_cols = st.columns(4)
+    st.markdown(f"<div class='pd-section-label'>{t(lang, 'fleet_inputs')}</div>", unsafe_allow_html=True)
+    control_cols = st.columns(3)
     with control_cols[0]:
         country = st.selectbox(
             t(lang, "market"), list(COUNTRIES), index=0,
             format_func=lambda k: COUNTRIES[k]["name"],
         )
     with control_cols[1]:
-        vehicles = st.slider(t(lang, "fleet_size"), 1, 8000, 250, step=1)
+        fleet_options = {
+            t(lang, "fleet_option_small"): 50,
+            t(lang, "fleet_option_medium"): 500,
+            t(lang, "fleet_option_large"): 2500,
+            t(lang, "fleet_option_xlarge"): 6000,
+        }
+        vehicles = fleet_options[
+            st.selectbox(t(lang, "fleet_size"), list(fleet_options))
+        ]
     with control_cols[2]:
-        kwh = st.slider(t(lang, "kwh_user"), 0, 800, 350, step=10)
-    with control_cols[3]:
-        months = st.slider(t(lang, "months"), 0, 36, 12)
+        usage_options = {
+            t(lang, "usage_option_100"): 101,
+            t(lang, "usage_option_200"): 201,
+            t(lang, "usage_option_300"): 301,
+            t(lang, "usage_option_400"): 401,
+            t(lang, "usage_option_500"): 501,
+        }
+        kwh = usage_options[
+            st.selectbox(t(lang, "kwh_user"), list(usage_options), index=2)
+        ]
 
 c = COUNTRIES[country]
 sym = c["symbol"]
-r = simulate(country, vehicles, kwh, months)
+r = simulate(country, vehicles, kwh)
 
-# Hero
 st.markdown(
     f"""
     <div class="pd-hero">
@@ -73,61 +87,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Comparison rows
-st.markdown(
-    f"""
-    <div class="pd-row">
-      <div class="left">{t(lang,'you_pay_public')}</div>
-      <div class="right">
-        <div class="amt">{money(sym, r['cost_public'], 0)}</div>
-        <div class="unit">{money(sym, r['public_tariff'], 2)}/kWh</div>
-      </div>
-    </div>
-    <div class="pd-row pd-row-cyan">
-      <div class="left">{t(lang,'you_pay_pd')}</div>
-      <div class="right">
-        <div class="amt">{money(sym, r['cost_powerdot'], 0)}</div>
-        <div class="unit">{money(sym, r['your_rate'], 2)}/kWh</div>
-      </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-# Stats
-a, b, d = st.columns(3)
-a.markdown(
-    f"<div class='pd-stat'><div class='k'>{t(lang,'per_year')}</div>"
-    f"<div class='v lime'>{money(sym, r['savings_year'], 0)}</div></div>",
-    unsafe_allow_html=True,
-)
-b.markdown(
-    f"<div class='pd-stat'><div class='k'>{t(lang,'per_vehicle')}</div>"
-    f"<div class='v'>{money(sym, r['savings_per_vehicle'], 0)}</div></div>",
-    unsafe_allow_html=True,
-)
-d.markdown(
-    f"<div class='pd-stat'><div class='k'>{t(lang,'total_kwh')}</div>"
-    f"<div class='v cyan'>{r['total_kwh']:,.0f}</div></div>",
-    unsafe_allow_html=True,
-)
-
-# Status notes
-if r["status"] == "entry":
-    st.info(t(lang, "below_floor_entry"))
-elif r["status"] == "public":
-    st.warning(t(lang, "below_floor_after"))
-else:
-    nt = next_tier(country, vehicles, kwh, months)
-    if nt:
-        disc_txt = f"{nt['discount']:.0%}"
-        amt_txt = money(sym, nt["extra_savings"], 0)
-        msg = t(lang, "next_tier_msg", kwh=nt["target_kwh"], disc=disc_txt, amount=amt_txt)
-        st.markdown(f"<div class='pd-note'>{msg}</div>", unsafe_allow_html=True)
-    else:
-        st.markdown(f"<div class='pd-note'>{t(lang,'top_tier')}</div>", unsafe_allow_html=True)
-
-# Grid
 st.markdown("---")
 st.subheader(t(lang, "grid_title"))
 st.caption(t(lang, "grid_caption"))
@@ -154,17 +113,5 @@ for i, row in enumerate(g):
     html += "</tr>"
 html += "</table>"
 st.markdown(html, unsafe_allow_html=True)
-
-x, y = st.columns(2)
-x.markdown(
-    f"<div class='pd-stat'><div class='k'>{t(lang,'public_tariff')}</div>"
-    f"<div class='v'>{money(sym, c['public_tariff'], 2)}</div></div>",
-    unsafe_allow_html=True,
-)
-y.markdown(
-    f"<div class='pd-stat'><div class='k'>{t(lang,'entry_discount')}</div>"
-    f"<div class='v cyan'>{c['entry_discount']:.0%}</div></div>",
-    unsafe_allow_html=True,
-)
 
 st.markdown(f"<div class='pd-foot'>{t(lang,'footer')}</div>", unsafe_allow_html=True)
