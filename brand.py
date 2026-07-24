@@ -38,6 +38,7 @@ h1 {{ font-size: 2.15rem; letter-spacing: -0.025em; margin-top: 0.35rem; }}
     border-bottom: 1px solid {BORDER}; padding: 0.25rem 0 1.1rem;
     margin-bottom: 1.4rem;
 }}
+.pd-header + div {{ padding-top: 0.25rem; }}
 .pd-brand-lockup, .pd-sidebar-brand {{
     display: flex; align-items: center; gap: 0.55rem;
 }}

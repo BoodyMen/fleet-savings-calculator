@@ -13,31 +13,27 @@ def money(sym, v, dp=2):
     return f"{sym}{v:,.{dp}f}"
 
 
-with st.sidebar:
+header_brand, header_language = st.columns([3, 1])
+with header_brand:
     st.markdown(
         """
-        <div class="pd-sidebar-brand">
-          <span class="pd-mark"></span>
-          <span class="pd-wordmark">powerdot</span>
+        <div class="pd-header">
+          <div class="pd-brand-lockup">
+            <span class="pd-mark"></span>
+            <span class="pd-wordmark">powerdot</span>
+          </div>
+          <div class="pd-header-tag">B2B CHARGING</div>
         </div>
-        <div class="pd-sidebar-kicker">FLEET ENERGY</div>
         """,
         unsafe_allow_html=True,
     )
-    lang = st.selectbox("Language / Idioma / Langue", list(LANGS), format_func=lambda k: LANGS[k])
-
-st.markdown(
-    """
-    <div class="pd-header">
-      <div class="pd-brand-lockup">
-        <span class="pd-mark"></span>
-        <span class="pd-wordmark">powerdot</span>
-      </div>
-      <div class="pd-header-tag">B2B CHARGING</div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+with header_language:
+    lang = st.selectbox(
+        "Language / Idioma / Langue",
+        list(LANGS),
+        format_func=lambda k: LANGS[k],
+        label_visibility="collapsed",
+    )
 st.title(t(lang, "title"))
 st.caption(t(lang, "intro"))
 
