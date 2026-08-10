@@ -2,10 +2,11 @@ import streamlit as st
 
 import brand as B
 from config import COUNTRIES, FLEET_BAND_LABELS, CONSUMPTION_BANDS
+from hubspot import get_hubspot_form_config
 from i18n import LANGS, t
 from simulator import simulate, next_tier, discount_grid
 
-st.set_page_config(page_title="Powerdot Fleet Savings", page_icon="⚡", layout="centered")
+st.set_page_config(page_title="Powerdot Fleet Savings", page_icon="\u26a1", layout="centered")
 st.markdown(B.CSS, unsafe_allow_html=True)
 
 
@@ -71,6 +72,7 @@ c = COUNTRIES[country]
 sym = c["symbol"]
 r = simulate(country, vehicles, kwh)
 
+# Hero
 st.markdown(
     f"""
     <div class="pd-hero">
@@ -83,6 +85,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# Grid
 st.markdown("---")
 st.subheader(t(lang, "grid_title"))
 st.caption(t(lang, "grid_caption"))
@@ -111,3 +114,17 @@ html += "</table>"
 st.markdown(html, unsafe_allow_html=True)
 
 st.markdown(f"<div class='pd-foot'>{t(lang,'footer')}</div>", unsafe_allow_html=True)
+
+st.markdown("---")
+st.markdown(f"<div class='pd-section-label'>{t(lang, 'contact_title')}</div>", unsafe_allow_html=True)
+st.caption(t(lang, 'contact_intro'))
+
+hubspot = get_hubspot_form_config(lang)
+form_html = f"""
+<script src="https://js.hsforms.net/forms/embed/5796726.js" defer></script>
+<div class="hs-form-frame"
+     data-region="{hubspot['region']}"
+     data-form-id="{hubspot['form_id']}"
+     data-portal-id="{hubspot['portal_id']}"></div>
+"""
+st.components.v1.html(form_html, height=460, scrolling=True)
